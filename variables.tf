@@ -13,6 +13,11 @@ Optional:
     - monitor_metrics_after_duration
     - parameters
     - variables
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +31,12 @@ EOT
     monitor_metrics_after_duration = optional(string)
     parameters                     = optional(map(string))
     variables                      = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

@@ -11,5 +11,15 @@ resource "azurerm_data_factory_pipeline" "data_factory_pipelines" {
   monitor_metrics_after_duration = each.value.monitor_metrics_after_duration
   parameters                     = each.value.parameters
   variables                      = each.value.variables
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
